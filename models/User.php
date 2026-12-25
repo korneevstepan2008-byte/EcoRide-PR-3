@@ -3,6 +3,7 @@
 namespace app\models;
 
 use Yii;
+use yii\web\IdentityInterface;
 
 /**
  * This is the model class for table "user".
@@ -16,7 +17,7 @@ use Yii;
  * @property Rental[] $rentals
  * @property Role $role
  */
-class User extends \yii\db\ActiveRecord
+class User extends \yii\db\ActiveRecord implements IdentityInterface
 {
     /**
      * {@inheritdoc}
@@ -32,9 +33,11 @@ class User extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['email', 'password_hash', 'role_id'], 'required'],
+            [['email', 'password_hash'], 'required'],
+            ['email', 'email'],
             [['role_id'], 'integer'],
-            [['email', 'password_hash'], 'string', 'max' => 255],
+            ['email', 'string', 'max' => 255],
+            ['password_hash', 'string', 'min' => 6, 'max' => 255],
             [['phone'], 'string', 'max' => 20],
             [['email'], 'unique'],
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
@@ -73,5 +76,41 @@ class User extends \yii\db\ActiveRecord
     public function getRole()
     {
         return $this->hasOne(Role::className(), ['id' => 'role_id']);
+    }
+
+    public static function findIdentity($id)
+    {
+        return static::findOne($id);
+    }
+
+    public static function findIdentityByAccessToken($token, $type = null)
+    {
+        return null;
+    }
+
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    public function getAuthKey()
+    {
+        return null;
+    }
+
+    public function validateAuthKey($authKey)
+    {
+        return false;
+    }
+
+    public static function findByUsername($username)
+    {
+        return static::findOne(['email' => $username]);
+    }
+
+    // Учебный этап 4: проверяем только условные тестовые пароли.
+    public function validatePassword($password)
+    {
+        return $password === $this->password_hash;
     }
 }
