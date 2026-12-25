@@ -26,10 +26,6 @@ $this->params['breadcrumbs'][] = $this->title;
         ]) ?>
     </p>
 
-    <?php if (Yii::$app->session->hasFlash('success')): ?>
-        <div class="alert alert-success"><?= Html::encode(Yii::$app->session->getFlash('success')) ?></div>
-    <?php endif; ?>
-
     <?= DetailView::widget([
         'model' => $model,
         'attributes' => [
