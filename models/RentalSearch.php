@@ -2,6 +2,7 @@
 
 namespace app\models;
 
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\models\Rental;
@@ -42,7 +43,10 @@ class RentalSearch extends Rental
     {
         $query = Rental::find();
 
-        // add conditions that should always apply here
+        $currentUser = Yii::$app->user->identity;
+        if ($currentUser && !$currentUser->isAdmin()) {
+            $query->andWhere(['user_id' => $currentUser->id]);
+        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

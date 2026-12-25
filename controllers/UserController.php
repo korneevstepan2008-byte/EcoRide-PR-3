@@ -9,6 +9,7 @@ use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -23,6 +24,19 @@ class UserController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'rules' => [
+                        ['actions' => ['create'], 'allow' => true],
+                        [
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'matchCallback' => function () {
+                                return \Yii::$app->user->identity->isAdmin();
+                            },
+                        ],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -69,13 +83,21 @@ class UserController extends Controller
     public function actionCreate()
     {
         $model = new User();
+        $model->loadDefaultValues();
+        $isAdmin = !\Yii::$app->user->isGuest && \Yii::$app->user->identity->isAdmin();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+        if (!$isAdmin) {
+            $model->role_id = 2;
+        }
+        if ($model->load($this->request->post())) {
+            if (!$isAdmin) {
+                $model->role_id = 2;
             }
-        } else {
-            $model->loadDefaultValues();
+            if ($model->save()) {
+                return $isAdmin
+                    ? $this->redirect(['view', 'id' => $model->id])
+                    : $this->redirect(['site/login']);
+            }
         }
 
         return $this->render('create', [

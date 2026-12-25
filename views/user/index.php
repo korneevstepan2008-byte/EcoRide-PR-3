@@ -28,7 +28,6 @@ $this->params['breadcrumbs'][] = $this->title;
 
             'id',
             'email:email',
-            'password_hash',
             'phone',
             'role_id',
 

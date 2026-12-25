@@ -12,7 +12,9 @@ use yii\widgets\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
+    <?php if (Yii::$app->user->identity->isAdmin()): ?>
     <?= $form->field($model, 'user_id')->dropDownList($users, ['prompt' => 'Выберите пользователя']) ?>
+    <?php endif; ?>
 
     <?= $form->field($model, 'bike_id')->dropDownList($bikes, ['prompt' => 'Выберите велосипед']) ?>
 

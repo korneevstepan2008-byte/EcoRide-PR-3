@@ -78,6 +78,11 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return $this->hasOne(Role::className(), ['id' => 'role_id']);
     }
 
+    public function isAdmin()
+    {
+        return (int)$this->role_id === 1;
+    }
+
     public static function findIdentity($id)
     {
         return static::findOne($id);

@@ -11,6 +11,8 @@ use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
+use yii\web\ForbiddenHttpException;
 
 /**
  * RentalController implements the CRUD actions for Rental model.
@@ -25,6 +27,12 @@ class RentalController extends Controller
         return array_merge(
             parent::behaviors(),
             [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'rules' => [
+                        ['allow' => true, 'roles' => ['@']],
+                    ],
+                ],
                 'verbs' => [
                     'class' => VerbFilter::className(),
                     'actions' => [
@@ -71,19 +79,26 @@ class RentalController extends Controller
     public function actionCreate()
     {
         $model = new Rental();
+        $model->loadDefaultValues();
+        $user = \Yii::$app->user->identity;
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
+        if (!$user->isAdmin()) {
+            $model->user_id = $user->id;
+        }
+
+        if ($model->load($this->request->post())) {
+            if (!$user->isAdmin()) {
+                $model->user_id = $user->id;
+            }
+            if ($model->save()) {
                 \Yii::$app->session->setFlash('success', 'Заявка на аренду успешно создана.');
                 return $this->redirect(['view', 'id' => $model->id]);
             }
-        } else {
-            $model->loadDefaultValues();
         }
 
         return $this->render('create', [
             'model' => $model,
-            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+            'users' => \Yii::$app->user->identity->isAdmin() ? ArrayHelper::map(User::find()->all(), 'id', 'email') : [],
             'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
             'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
         ]);
@@ -100,13 +115,18 @@ class RentalController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($this->request->isPost && $model->load($this->request->post())) {
+            if (!\Yii::$app->user->identity->isAdmin()) {
+                $model->user_id = \Yii::$app->user->id;
+            }
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
         return $this->render('update', [
             'model' => $model,
-            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+            'users' => \Yii::$app->user->identity->isAdmin() ? ArrayHelper::map(User::find()->all(), 'id', 'email') : [],
             'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
             'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
         ]);
@@ -136,6 +156,10 @@ class RentalController extends Controller
     protected function findModel($id)
     {
         if (($model = Rental::findOne($id)) !== null) {
+            $user = \Yii::$app->user->identity;
+            if (!$user->isAdmin() && (int)$model->user_id !== (int)$user->id) {
+                throw new ForbiddenHttpException('Доступ запрещён.');
+            }
             return $model;
         }
 

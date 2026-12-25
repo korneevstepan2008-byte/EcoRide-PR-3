@@ -18,7 +18,9 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
 
+    <?php if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()): ?>
     <?= $form->field($model, 'role_id')->dropDownList($roles, ['prompt' => 'Выберите роль']) ?>
+    <?php endif; ?>
 
     <div class="form-group">
         <?= Html::submitButton('Сохранить', ['class' => 'btn btn-success']) ?>
