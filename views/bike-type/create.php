@@ -5,8 +5,8 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\models\BikeType */
 
-$this->title = 'Create Bike Type';
-$this->params['breadcrumbs'][] = ['label' => 'Bike Types', 'url' => ['index']];
+$this->title = 'Создать тип велосипеда';
+$this->params['breadcrumbs'][] = ['label' => 'Типы велосипедов', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="bike-type-create">

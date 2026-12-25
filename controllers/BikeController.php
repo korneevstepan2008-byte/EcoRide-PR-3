@@ -4,6 +4,9 @@ namespace app\controllers;
 
 use app\models\Bike;
 use app\models\BikeSearch;
+use app\models\BikeType;
+use app\models\BikeStatus;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -78,6 +81,8 @@ class BikeController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'types' => ArrayHelper::map(BikeType::find()->all(), 'id', 'type'),
+            'statuses' => ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status'),
         ]);
     }
 
@@ -98,6 +103,8 @@ class BikeController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'types' => ArrayHelper::map(BikeType::find()->all(), 'id', 'type'),
+            'statuses' => ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status'),
         ]);
     }
 
@@ -128,6 +135,6 @@ class BikeController extends Controller
             return $model;
         }
 
-        throw new NotFoundHttpException('The requested page does not exist.');
+        throw new NotFoundHttpException('Запись не найдена.');
     }
 }

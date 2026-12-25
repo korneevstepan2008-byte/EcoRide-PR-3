@@ -7,7 +7,7 @@ use yii\grid\GridView;
 /* @var $searchModel app\models\BikeTypeSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->title = 'Bike Types';
+$this->title = 'Типы велосипедов';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="bike-type-index">
@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Bike Type', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Создать тип велосипеда', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>

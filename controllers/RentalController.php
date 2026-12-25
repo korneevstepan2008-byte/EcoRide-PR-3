@@ -4,6 +4,10 @@ namespace app\controllers;
 
 use app\models\Rental;
 use app\models\RentalSearch;
+use app\models\User;
+use app\models\Bike;
+use app\models\RentalStatus;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -70,6 +74,7 @@ class RentalController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
+                \Yii::$app->session->setFlash('success', 'Заявка на аренду успешно создана.');
                 return $this->redirect(['view', 'id' => $model->id]);
             }
         } else {
@@ -78,6 +83,9 @@ class RentalController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+            'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
         ]);
     }
 
@@ -98,6 +106,9 @@ class RentalController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+            'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
         ]);
     }
 
@@ -128,6 +139,6 @@ class RentalController extends Controller
             return $model;
         }
 
-        throw new NotFoundHttpException('The requested page does not exist.');
+        throw new NotFoundHttpException('Запись не найдена.');
     }
 }

@@ -48,10 +48,10 @@ class Bike extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'name' => 'Name',
-            'type_id' => 'Type ID',
-            'status_id' => 'Status ID',
-            'image' => 'Image',
+            'name' => 'Название',
+            'type_id' => 'Тип велосипеда',
+            'status_id' => 'Статус',
+            'image' => 'Путь к изображению',
         ];
     }
 

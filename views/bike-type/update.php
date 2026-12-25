@@ -5,10 +5,10 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\models\BikeType */
 
-$this->title = 'Update Bike Type: ' . $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Bike Types', 'url' => ['index']];
+$this->title = 'Изменить тип велосипеда: ' . $model->id;
+$this->params['breadcrumbs'][] = ['label' => 'Типы велосипедов', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
-$this->params['breadcrumbs'][] = 'Update';
+$this->params['breadcrumbs'][] = 'Изменить';
 ?>
 <div class="bike-type-update">
 

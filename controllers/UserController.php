@@ -4,6 +4,8 @@ namespace app\controllers;
 
 use app\models\User;
 use app\models\UserSearch;
+use app\models\Role;
+use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -78,6 +80,7 @@ class UserController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
         ]);
     }
 
@@ -98,6 +101,7 @@ class UserController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
         ]);
     }
 
@@ -128,6 +132,6 @@ class UserController extends Controller
             return $model;
         }
 
-        throw new NotFoundHttpException('The requested page does not exist.');
+        throw new NotFoundHttpException('Запись не найдена.');
     }
 }

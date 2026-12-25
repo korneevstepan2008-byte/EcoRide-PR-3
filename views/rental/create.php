@@ -5,8 +5,8 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\models\Rental */
 
-$this->title = 'Create Rental';
-$this->params['breadcrumbs'][] = ['label' => 'Rentals', 'url' => ['index']];
+$this->title = 'Создать заявку';
+$this->params['breadcrumbs'][] = ['label' => 'Заявки на аренду', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="rental-create">
@@ -15,6 +15,9 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= $this->render('_form', [
         'model' => $model,
+        'users' => $users,
+        'bikes' => $bikes,
+        'statuses' => $statuses,
     ]) ?>
 
 </div>
